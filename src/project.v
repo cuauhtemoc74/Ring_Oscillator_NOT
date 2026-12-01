@@ -51,7 +51,7 @@ wire    enable_w;
     // Super Top Not Used Outputs
     assign uo_out [7:1] = 7'b0000_000;
     
-
+endmodule
     
 // `timescale 1ns/1ps
 
@@ -165,6 +165,6 @@ output wire y_out
 
     //nand nand_i (y_out, a_in, b_in); 
 
-    endmodule
-    
 endmodule
+    
+
