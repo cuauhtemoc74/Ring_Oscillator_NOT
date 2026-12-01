@@ -21,16 +21,14 @@ module tt_um_Ring_Oscillator_NOT (
 // wire    enable_w;
 
   // All OUTPUT pins must be assigned. If not used, assign to 0.
-  // assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
+  
     
 // Super Top Bidirectional Controls as outputs
   assign uio_oe  = 8'b1111_1111;
 
 // Super Top Bidirectional outputs to cero
-     assign uio_out = 8'b0000_0000;
+     assign uio_out = 0;
 	
-// Super Top Bidirectional Inputs 
-     //assign uio_in = 8'b0000_0000;
 
 // All INPUT pins must be "USED" in the Top model. If not used in the design, just used in the code;
 	
@@ -38,14 +36,10 @@ module tt_um_Ring_Oscillator_NOT (
 	wire _unused = &{ui_in [7:1], uio_in[7:0], ena, clk, rst_n, 1'b0};
 
 	
-    Ring_Oscillator_NOT #(.N(3) ) RO_NOT_ins (.en(ui_in [0]), .RO_out(uo_out [0]) );
-        
-
-	// Super Top Not Used Inputs
-    // assign ui_in [7:1] = 7'b0000_000;
+    Ring_Oscillator_NOT #(.N(3) ) RO_NOT_ins (.en(ui_in [0]), .RO_out(uo_out[0]) );
 
     // Super Top Not Used Outputs
-    assign uo_out [7:1] = 7'b0000_000;
+	assign uo_out [7:1] = 0;
     
 endmodule
     
