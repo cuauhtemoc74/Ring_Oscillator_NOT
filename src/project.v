@@ -53,7 +53,7 @@ wire    enable_w;
     
 
     
-`timescale 1ns/1ps
+// `timescale 1ns/1ps
 
 `default_nettype none
 
@@ -81,9 +81,7 @@ wire    enable_w;
 // Ring Oscillator
 // ------------------------------------------------------------
 (* keep_hierarchy = "yes" *)
-module Ring_Oscillator_NOT #(
-    parameter integer N = 3
-)(
+	module Ring_Oscillator_NOT #( parameter integer N = 3) (
     input  wire en,
     output wire RO_out
 );
@@ -149,7 +147,7 @@ output wire y_out
 );
 
 
-assign # 10 y_out = ~ a_in;
+assign y_out = ~ a_in;
 
 //not not_i (y_out, a_in); 
 
@@ -163,7 +161,7 @@ input wire b_in,
 output wire y_out
 );
 
-    assign # 20 y_out = ~ (a_in & b_in);
+    assign y_out = ~ (a_in & b_in);
 
     //nand nand_i (y_out, a_in, b_in); 
 
