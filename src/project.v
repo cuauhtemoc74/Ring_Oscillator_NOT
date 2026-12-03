@@ -138,7 +138,7 @@ input wire a_in,
 output wire y_out
 );
 
-(* keep = "true" *)
+
   assign y_out = ~ a_in;
 
   //not not_i (y_out, a_in); 
@@ -152,7 +152,7 @@ input wire a_in,
 input wire b_in,
 output wire y_out
 );
-(* keep = "true" *)
+
     assign y_out = ~ (a_in & b_in);
 
     //nand nand_i (y_out, a_in, b_in); 
