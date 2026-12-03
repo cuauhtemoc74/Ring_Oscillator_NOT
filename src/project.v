@@ -103,9 +103,9 @@ endmodule
         for (k = 1; k < N; k = k + 1) begin : GEN_RING
 
             (* keep = "true" *)
-            Tech_Not i_stage (
-                .Tech_Not_in(RO_w[k-1]),
-                .Tech_Not_out(RO_w[k])
+            My_NOT i_stage (
+                .a_in(RO_w[k-1]),
+                .y_out(RO_w[k])
             );
 
         end
@@ -118,6 +118,8 @@ endmodule
 
 endmodule
 
+
+/*
 (* keep_hierarchy = "yes" *)
 module Tech_Not (
     input  wire Tech_Not_in,
@@ -128,18 +130,16 @@ module Tech_Not (
     My_NOT not_i (  .y_out(Tech_Not_out), .a_in(Tech_Not_in)  );
 
 endmodule
-
+*/
 
 
 module My_NOT (
 input wire a_in,
 output wire y_out
 );
+  assign y_out = ~ a_in;
 
-
-assign y_out = ~ a_in;
-
-//not not_i (y_out, a_in); 
+  //not not_i (y_out, a_in); 
 
 endmodule
 
