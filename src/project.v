@@ -13,6 +13,7 @@ module Ring_Oscillator_NOT #(
 );
 
     // N debe ser impar y mayor o igual a 3
+    (* keep = "true" *)
     wire [N-1:0] RO_w;
 
     // Primera etapa: NAND con habilitación
