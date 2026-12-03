@@ -1,9 +1,23 @@
+
 /*
- * Copyright (c) 2024 Cuauhtemoc Aguilera
+ * Ring Oscillator - GF180MCU
+ * Tiny Tapeout
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Physical implementation:
+ *   1 x gf180mcu_fd_sc_mcu7t5v0__nand2_1
+ *   N-1 x gf180mcu_fd_sc_mcu7t5v0__inv_1
+ *
+ * N must be odd and N >= 3.
  */
 
 `default_nettype none
+
+
+// ============================================================
+// PARAMETRIZABLE RING OSCILLATOR
+// Direct instantiation of GF180MCU standard cells
+// ============================================================
 
 module Ring_Oscillator_NOT #(
     parameter integer N = 3
@@ -12,40 +26,56 @@ module Ring_Oscillator_NOT #(
     output wire RO_out
 );
 
-    // N debe ser impar y mayor o igual a 3
-    (* keep = "true" *)
+    // Internal ring nodes
+     (* keep = "true" *)
     wire [N-1:0] RO_w;
 
-    // Primera etapa: NAND con habilitación
+    // --------------------------------------------------------
+    // Stage 0: Physical NAND2 cell
+    // --------------------------------------------------------
+
     (* keep = "true" *)
-    nand u_nand_enable (
-        RO_w[0],
-        RO_w[N-1],
-        en
+    gf180mcu_fd_sc_mcu7t5v0__nand2_1 u_nand_enable (
+        .A1 (RO_w[N-1]),
+        .A2 (en),
+        .ZN (RO_w[0])
     );
 
-    // Etapas inversoras
+    // --------------------------------------------------------
+    // Stages 1 to N-1: Physical inverter cells
+    // --------------------------------------------------------
+
     genvar k;
 
     generate
+
         for (k = 1; k < N; k = k + 1) begin : GEN_RING
 
             (* keep = "true" *)
-            not u_inv (
-                RO_w[k],
-                RO_w[k-1]
+            gf180mcu_fd_sc_mcu7t5v0__inv_1 u_inv (
+                .I  (RO_w[k-1]),
+                .ZN (RO_w[k])
             );
 
         end
+
     endgenerate
 
-    // Salida
+    // --------------------------------------------------------
+    // Ring oscillator output
+    // --------------------------------------------------------
+
     assign RO_out = RO_w[N-1];
 
 endmodule
 
 
+// ============================================================
+// TINY TAPEOUT SUPER TOP
+// ============================================================
+
 module tt_um_Ring_Oscillator_NOT (
+
     input  wire [7:0] ui_in,
     output wire [7:0] uo_out,
 
@@ -56,24 +86,40 @@ module tt_um_Ring_Oscillator_NOT (
     input  wire ena,
     input  wire clk,
     input  wire rst_n
+
 );
 
-    // Bidirectional IOs no utilizados
+    // --------------------------------------------------------
+    // Unused bidirectional IOs
+    // --------------------------------------------------------
+
     assign uio_oe  = 8'b00000000;
     assign uio_out = 8'b00000000;
 
-    // Oscilador de anillo
+    // --------------------------------------------------------
+    // Ring oscillator
+    // Change N to experiment with different stage counts.
+    // --------------------------------------------------------
+
     Ring_Oscillator_NOT #(
         .N(3)
     ) RO_NOT_ins (
-        .en(ui_in[0]),
-        .RO_out(uo_out[0])
+
+        .en     (ui_in[0]),
+        .RO_out (uo_out[0])
+
     );
 
-    // Salidas no utilizadas
+    // --------------------------------------------------------
+    // Unused outputs
+    // --------------------------------------------------------
+
     assign uo_out[7:1] = 7'b0000000;
 
-    // Entradas no utilizadas
+    // --------------------------------------------------------
+    // Unused inputs
+    // --------------------------------------------------------
+
     wire _unused = &{
         ui_in[7:1],
         uio_in,
@@ -84,3 +130,4 @@ module tt_um_Ring_Oscillator_NOT (
     };
 
 endmodule
+
