@@ -132,11 +132,13 @@ module Tech_Not (
 endmodule
 */
 
-
+(* keep_hierarchy = "yes" *)
 module My_NOT (
 input wire a_in,
 output wire y_out
 );
+
+(* keep = "true" *)
   assign y_out = ~ a_in;
 
   //not not_i (y_out, a_in); 
@@ -144,13 +146,13 @@ output wire y_out
 endmodule
 
 
-
+(* keep_hierarchy = "yes" *)
 module My_NAND (
 input wire a_in,
 input wire b_in,
 output wire y_out
 );
-
+(* keep = "true" *)
     assign y_out = ~ (a_in & b_in);
 
     //nand nand_i (y_out, a_in, b_in); 
