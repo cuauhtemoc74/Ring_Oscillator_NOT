@@ -20,7 +20,7 @@
 // ============================================================
 
 module Ring_Oscillator_NOT #(
-    parameter integer N = 3
+    parameter integer N = 67
 ) (
     input  wire en,
     output wire RO_out
