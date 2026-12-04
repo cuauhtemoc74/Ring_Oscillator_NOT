@@ -18,7 +18,7 @@
 // PARAMETRIZABLE RING OSCILLATOR
 // Direct instantiation of GF180MCU standard cells
 // ============================================================
-
+// Change the N parameter in the Ring_Oscillator_NOT INSTANCE
 module Ring_Oscillator_NOT #(
     parameter integer N = 67
 ) (
@@ -102,7 +102,7 @@ module tt_um_Ring_Oscillator_NOT (
     // --------------------------------------------------------
 
     Ring_Oscillator_NOT #(
-        .N(3)
+        .N(67)
     ) RO_NOT_ins (
 
         .en     (ui_in[0]),
