@@ -102,7 +102,7 @@ module tt_um_Ring_Oscillator_NOT (
     // --------------------------------------------------------
 
     Ring_Oscillator_NOT #(
-        .N(3)
+        .N(71)
     ) RO_NOT_ins (
 
         .en     (ui_in[0]),
